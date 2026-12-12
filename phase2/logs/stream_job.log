@@ -1,0 +1,434 @@
+Reset: dropped Mongo collections and removed the checkpoint.
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+:: loading settings :: url = jar:file:/home/hanamabrouk/miniconda3/envs/ml/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/hanamabrouk/.ivy2.5.2/cache
+The jars for the packages stored in: /home/hanamabrouk/.ivy2.5.2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-f2654334-4d20-4687-a019-6f480666f9be;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.3 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.3 in central
+	found org.apache.kafka#kafka-clients;3.9.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.7 in central
+	found org.slf4j#slf4j-api;2.0.16 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.4.1 in central
+	found org.apache.hadoop#hadoop-client-api;3.4.1 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.12.0 in central
+:: resolution report :: resolve 2149ms :: artifacts dl 73ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.12.0 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.4.1 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.4.1 from central in [default]
+	org.apache.kafka#kafka-clients;3.9.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.3 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.3 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.16 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.7 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   11  |   0   |   0   |   0   ||   11  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-f2654334-4d20-4687-a019-6f480666f9be
+	confs: [default]
+	0 artifacts copied, 11 already retrieved (0kB/49ms)
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Streaming 'flows' -> mongodb://localhost:27018/ids.predictions (trigger 2 seconds, up to 5000 msgs/batch). Ctrl+C to stop.
+batch     1:   274 flows |    50 attacks | acc 1.0000 | latency p50 19188.8 ms, p95 19802.8 ms
+batch     2:  3885 flows |   694 attacks | acc 0.9992 | latency p50 14156.4 ms, p95 22888.4 ms
+batch     3:  1078 flows |   167 attacks | acc 0.9981 | latency p50 4122.7 ms, p95 6547.7 ms
+batch     4:   379 flows |    60 attacks | acc 1.0000 | latency p50 2029.5 ms, p95 2884.5 ms
+batch     5:   300 flows |    48 attacks | acc 1.0000 | latency p50 1801.9 ms, p95 2476.9 ms
+batch     6:   354 flows |    47 attacks | acc 1.0000 | latency p50 2770.1 ms, p95 3565.1 ms
+batch     7:   422 flows |    80 attacks | acc 0.9976 | latency p50 2082.3 ms, p95 3027.3 ms
+batch     8:   381 flows |    84 attacks | acc 1.0000 | latency p50 1901.7 ms, p95 2756.7 ms
+batch     9:   398 flows |    68 attacks | acc 1.0000 | latency p50 1973.1 ms, p95 2868.1 ms
+batch    10:   402 flows |    70 attacks | acc 0.9975 | latency p50 1884.5 ms, p95 2776.5 ms
+batch    11:   400 flows |    75 attacks | acc 0.9975 | latency p50 1941.3 ms, p95 2841.3 ms
+batch    12:   399 flows |    88 attacks | acc 0.9975 | latency p50 1757.6 ms, p95 2657.6 ms
+batch    13:   399 flows |    81 attacks | acc 0.9975 | latency p50 1795.8 ms, p95 2695.8 ms
+batch    14:   403 flows |    67 attacks | acc 1.0000 | latency p50 2411.7 ms, p95 3316.7 ms
+batch    15:   401 flows |    70 attacks | acc 1.0000 | latency p50 3945.2 ms, p95 4845.2 ms
+batch    16:   728 flows |   140 attacks | acc 1.0000 | latency p50 4492.5 ms, p95 6127.5 ms
+batch    17:   601 flows |   112 attacks | acc 1.0000 | latency p50 3890.6 ms, p95 5240.6 ms
+batch    18:   545 flows |    86 attacks | acc 1.0000 | latency p50 2480.9 ms, p95 3705.9 ms
+batch    19:   269 flows |    45 attacks | acc 1.0000 | latency p50 1606.3 ms, p95 2211.3 ms
+batch    20:   255 flows |    46 attacks | acc 1.0000 | latency p50 1543.2 ms, p95 2118.2 ms
+batch    21:   401 flows |    59 attacks | acc 1.0000 | latency p50 1748.0 ms, p95 2648.0 ms
+batch    22:   398 flows |    66 attacks | acc 0.9975 | latency p50 1985.5 ms, p95 2880.5 ms
+batch    23:   400 flows |    54 attacks | acc 1.0000 | latency p50 1728.9 ms, p95 2628.9 ms
+batch    24:   402 flows |    68 attacks | acc 1.0000 | latency p50 1616.7 ms, p95 2508.7 ms
+batch    25:   399 flows |    63 attacks | acc 0.9975 | latency p50 1647.8 ms, p95 2547.8 ms
+batch    26:   401 flows |    63 attacks | acc 0.9975 | latency p50 2032.0 ms, p95 2932.0 ms
+batch    27:   399 flows |    78 attacks | acc 1.0000 | latency p50 1758.6 ms, p95 2658.6 ms
+batch    28:   401 flows |    77 attacks | acc 1.0000 | latency p50 1844.6 ms, p95 2744.6 ms
+batch    29:   400 flows |    60 attacks | acc 0.9975 | latency p50 1584.9 ms, p95 2484.9 ms
+batch    30:   399 flows |    57 attacks | acc 1.0000 | latency p50 1729.5 ms, p95 2629.5 ms
+batch    31:   401 flows |    73 attacks | acc 1.0000 | latency p50 1754.0 ms, p95 2654.0 ms
+batch    32:   399 flows |    74 attacks | acc 1.0000 | latency p50 1675.9 ms, p95 2575.9 ms
+batch    33:   399 flows |    81 attacks | acc 0.9975 | latency p50 1694.0 ms, p95 2594.0 ms
+batch    34:   401 flows |    75 attacks | acc 1.0000 | latency p50 1681.5 ms, p95 2581.5 ms
+batch    35:   401 flows |    72 attacks | acc 1.0000 | latency p50 1724.2 ms, p95 2624.2 ms
+batch    36:   403 flows |    79 attacks | acc 1.0000 | latency p50 1898.8 ms, p95 2803.8 ms
+batch    37:   397 flows |    75 attacks | acc 1.0000 | latency p50 1868.1 ms, p95 2763.1 ms
+batch    38:   398 flows |    66 attacks | acc 1.0000 | latency p50 2071.4 ms, p95 2966.4 ms
+batch    39:   403 flows |    65 attacks | acc 1.0000 | latency p50 2060.4 ms, p95 2960.4 ms
+batch    40:   402 flows |    82 attacks | acc 0.9975 | latency p50 1924.9 ms, p95 2824.9 ms
+batch    41:   401 flows |    74 attacks | acc 1.0000 | latency p50 1907.9 ms, p95 2807.9 ms
+batch    42:   398 flows |    68 attacks | acc 1.0000 | latency p50 1583.4 ms, p95 2478.4 ms
+batch    43:   399 flows |    66 attacks | acc 1.0000 | latency p50 1700.3 ms, p95 2600.3 ms
+batch    44:   402 flows |    76 attacks | acc 1.0000 | latency p50 1623.5 ms, p95 2523.5 ms
+batch    45:   399 flows |    72 attacks | acc 0.9975 | latency p50 1690.3 ms, p95 2590.3 ms
+batch    46:   399 flows |    70 attacks | acc 1.0000 | latency p50 1784.3 ms, p95 2684.3 ms
+batch    47:   402 flows |    76 attacks | acc 1.0000 | latency p50 1617.2 ms, p95 2517.2 ms
+batch    48:   397 flows |    69 attacks | acc 0.9950 | latency p50 1761.1 ms, p95 2656.1 ms
+batch    49:   401 flows |    70 attacks | acc 0.9975 | latency p50 1693.1 ms, p95 2593.1 ms
+batch    50:   400 flows |    65 attacks | acc 1.0000 | latency p50 1542.8 ms, p95 2442.8 ms
+batch    51:   401 flows |    74 attacks | acc 1.0000 | latency p50 1847.7 ms, p95 2746.7 ms
+batch    52:   401 flows |    65 attacks | acc 1.0000 | latency p50 1626.7 ms, p95 2526.7 ms
+batch    53:   399 flows |    70 attacks | acc 0.9975 | latency p50 1609.2 ms, p95 2509.2 ms
+batch    54:   403 flows |    67 attacks | acc 1.0000 | latency p50 1756.6 ms, p95 2659.6 ms
+batch    55:   398 flows |    66 attacks | acc 1.0000 | latency p50 1880.6 ms, p95 2775.6 ms
+batch    56:   401 flows |    64 attacks | acc 0.9975 | latency p50 1776.0 ms, p95 2676.0 ms
+batch    57:   399 flows |    77 attacks | acc 0.9975 | latency p50 1651.1 ms, p95 2551.1 ms
+batch    58:   401 flows |    81 attacks | acc 1.0000 | latency p50 1669.3 ms, p95 2569.3 ms
+batch    59:   403 flows |    67 attacks | acc 1.0000 | latency p50 2058.7 ms, p95 2963.7 ms
+batch    60:   395 flows |    64 attacks | acc 1.0000 | latency p50 1804.6 ms, p95 2693.6 ms
+batch    61:   401 flows |    68 attacks | acc 1.0000 | latency p50 2237.9 ms, p95 3137.9 ms
+batch    62:   403 flows |    81 attacks | acc 1.0000 | latency p50 2025.2 ms, p95 2930.2 ms
+batch    63:   398 flows |    74 attacks | acc 1.0000 | latency p50 2361.1 ms, p95 3256.1 ms
+batch    64:   401 flows |    72 attacks | acc 1.0000 | latency p50 2361.7 ms, p95 3261.7 ms
+batch    65:   399 flows |    77 attacks | acc 1.0000 | latency p50 2768.3 ms, p95 3668.3 ms
+batch    66:   408 flows |    60 attacks | acc 0.9951 | latency p50 1820.3 ms, p95 2735.3 ms
+batch    67:   390 flows |    55 attacks | acc 1.0000 | latency p50 1803.6 ms, p95 2678.6 ms
+batch    68:   402 flows |    61 attacks | acc 1.0000 | latency p50 1722.6 ms, p95 2622.6 ms
+batch    69:   404 flows |    64 attacks | acc 1.0000 | latency p50 1729.0 ms, p95 2634.0 ms
+batch    70:   400 flows |    72 attacks | acc 1.0000 | latency p50 1618.4 ms, p95 2518.4 ms
+batch    71:   398 flows |    57 attacks | acc 1.0000 | latency p50 1713.4 ms, p95 2608.4 ms
+batch    72:   399 flows |    61 attacks | acc 1.0000 | latency p50 1645.0 ms, p95 2545.0 ms
+batch    73:   399 flows |    68 attacks | acc 1.0000 | latency p50 1977.5 ms, p95 2877.5 ms
+batch    74:   402 flows |    71 attacks | acc 1.0000 | latency p50 3692.5 ms, p95 4592.5 ms
+batch    75:   664 flows |   110 attacks | acc 1.0000 | latency p50 4595.3 ms, p95 6085.3 ms
+batch    76:   663 flows |    94 attacks | acc 0.9985 | latency p50 4061.6 ms, p95 5551.6 ms
+batch    77:   532 flows |    79 attacks | acc 1.0000 | latency p50 3459.4 ms, p95 4654.4 ms
+batch    78:   482 flows |    87 attacks | acc 0.9979 | latency p50 2015.5 ms, p95 3095.5 ms
+batch    79:   205 flows |    32 attacks | acc 1.0000 | latency p50 1151.8 ms, p95 1611.8 ms
+batch    80:   255 flows |    41 attacks | acc 0.9961 | latency p50 1473.5 ms, p95 2048.5 ms
+batch    81:   327 flows |    50 attacks | acc 1.0000 | latency p50 3460.5 ms, p95 4195.5 ms
+batch    82:   606 flows |   117 attacks | acc 1.0000 | latency p50 3662.4 ms, p95 4495.4 ms
+batch    83:   488 flows |   105 attacks | acc 1.0000 | latency p50 3160.2 ms, p95 4243.2 ms
+batch    84:   460 flows |    76 attacks | acc 1.0000 | latency p50 1845.7 ms, p95 2880.7 ms
+batch    85:   178 flows |    27 attacks | acc 1.0000 | latency p50 1160.0 ms, p95 1560.0 ms
+batch    86:   343 flows |    62 attacks | acc 1.0000 | latency p50 1518.7 ms, p95 2288.7 ms
+batch    87:   398 flows |    70 attacks | acc 1.0000 | latency p50 1564.4 ms, p95 2459.4 ms
+batch    88:   399 flows |    66 attacks | acc 1.0000 | latency p50 1673.4 ms, p95 2573.4 ms
+batch    89:   402 flows |    67 attacks | acc 1.0000 | latency p50 1863.2 ms, p95 2763.2 ms
+batch    90:   398 flows |    66 attacks | acc 1.0000 | latency p50 2063.6 ms, p95 2958.6 ms
+batch    91:   403 flows |    74 attacks | acc 1.0000 | latency p50 3882.4 ms, p95 4787.4 ms
+batch    92:   778 flows |   137 attacks | acc 0.9987 | latency p50 5535.6 ms, p95 7287.6 ms
+batch    93:   812 flows |   135 attacks | acc 0.9988 | latency p50 6790.6 ms, p95 8615.6 ms
+batch    94:  1190 flows |   201 attacks | acc 1.0000 | latency p50 13461.5 ms, p95 16137.5 ms
+batch    95:  2374 flows |   388 attacks | acc 0.9983 | latency p50 9568.6 ms, p95 15085.6 ms
+batch    96:  1243 flows |   194 attacks | acc 1.0000 | latency p50 7307.2 ms, p95 10102.2 ms
+batch    97:   951 flows |   152 attacks | acc 0.9989 | latency p50 3309.8 ms, p95 5449.8 ms
+batch    98:   254 flows |    49 attacks | acc 1.0000 | latency p50 3210.0 ms, p95 3780.0 ms
+batch    99:   550 flows |    95 attacks | acc 0.9982 | latency p50 2039.0 ms, p95 3274.0 ms
+batch   100:   250 flows |    48 attacks | acc 1.0000 | latency p50 1208.0 ms, p95 1768.0 ms
+batch   101:   402 flows |    57 attacks | acc 0.9975 | latency p50 3434.7 ms, p95 4334.7 ms
+batch   102:   552 flows |    77 attacks | acc 0.9982 | latency p50 3647.9 ms, p95 4888.9 ms
+batch   103:   516 flows |    79 attacks | acc 1.0000 | latency p50 2340.8 ms, p95 3501.8 ms
+batch   104:   258 flows |    50 attacks | acc 1.0000 | latency p50 2638.7 ms, p95 3217.7 ms
+batch   105:   480 flows |    83 attacks | acc 1.0000 | latency p50 2346.3 ms, p95 3425.3 ms
+batch   106:   280 flows |    49 attacks | acc 1.0000 | latency p50 1798.8 ms, p95 2428.8 ms
+batch   107:   316 flows |    56 attacks | acc 1.0000 | latency p50 1695.9 ms, p95 2405.9 ms
+batch   108:   399 flows |    59 attacks | acc 0.9950 | latency p50 1685.3 ms, p95 2584.3 ms
+batch   109:   401 flows |    72 attacks | acc 1.0000 | latency p50 3416.9 ms, p95 4317.9 ms
+batch   110:   579 flows |   108 attacks | acc 1.0000 | latency p50 2672.7 ms, p95 3976.7 ms
+batch   111:   309 flows |    60 attacks | acc 0.9968 | latency p50 1634.1 ms, p95 2329.1 ms
+batch   112:   311 flows |    63 attacks | acc 1.0000 | latency p50 1772.9 ms, p95 2473.9 ms
+batch   113:   399 flows |    64 attacks | acc 1.0000 | latency p50 1985.1 ms, p95 2884.1 ms
+batch   114:   401 flows |    78 attacks | acc 0.9950 | latency p50 1728.3 ms, p95 2627.3 ms
+batch   115:   399 flows |    67 attacks | acc 1.0000 | latency p50 1809.7 ms, p95 2709.7 ms
+batch   116:   403 flows |    67 attacks | acc 1.0000 | latency p50 4604.0 ms, p95 5509.0 ms
+batch   117:   867 flows |   162 attacks | acc 0.9965 | latency p50 4043.8 ms, p95 5993.8 ms
+batch   118:   435 flows |    83 attacks | acc 1.0000 | latency p50 3329.0 ms, p95 4309.0 ms
+batch   119:   530 flows |   101 attacks | acc 1.0000 | latency p50 2951.9 ms, p95 4141.9 ms
+batch   120:   389 flows |    75 attacks | acc 1.0000 | latency p50 2947.8 ms, p95 3822.8 ms
+batch   121:   473 flows |    94 attacks | acc 1.0000 | latency p50 3223.3 ms, p95 4288.3 ms
+batch   122:   475 flows |    87 attacks | acc 0.9979 | latency p50 6313.5 ms, p95 7383.5 ms
+batch   123:  1204 flows |   188 attacks | acc 0.9992 | latency p50 7510.0 ms, p95 10215.0 ms
+batch   124:  1127 flows |   181 attacks | acc 0.9982 | latency p50 7106.0 ms, p95 9641.0 ms
+batch   125:  1054 flows |   178 attacks | acc 1.0000 | latency p50 10773.8 ms, p95 13125.8 ms
+batch   126:  1790 flows |   319 attacks | acc 0.9994 | latency p50 8289.3 ms, p95 12314.3 ms
+batch   127:   838 flows |   142 attacks | acc 0.9988 | latency p50 5284.0 ms, p95 7169.0 ms
+batch   128:   835 flows |   141 attacks | acc 1.0000 | latency p50 5811.0 ms, p95 7691.0 ms
+batch   129:   896 flows |   140 attacks | acc 0.9989 | latency p50 5561.6 ms, p95 7576.6 ms
+batch   130:   736 flows |   146 attacks | acc 0.9986 | latency p50 4785.6 ms, p95 6440.6 ms
+batch   131:   661 flows |   112 attacks | acc 0.9955 | latency p50 5822.0 ms, p95 7294.0 ms
+batch   132:   996 flows |   177 attacks | acc 1.0000 | latency p50 3703.8 ms, p95 5943.8 ms
+batch   133:   306 flows |    60 attacks | acc 1.0000 | latency p50 2725.4 ms, p95 3410.4 ms
+batch   134:   449 flows |    98 attacks | acc 1.0000 | latency p50 2106.8 ms, p95 3116.8 ms
+batch   135:   349 flows |    56 attacks | acc 1.0000 | latency p50 4092.5 ms, p95 4877.5 ms
+batch   136:   799 flows |   136 attacks | acc 1.0000 | latency p50 7500.9 ms, p95 9300.9 ms
+batch   137:  1270 flows |   223 attacks | acc 0.9984 | latency p50 10092.1 ms, p95 12947.1 ms
+batch   138:  1734 flows |   286 attacks | acc 0.9983 | latency p50 9485.0 ms, p95 13387.0 ms
+batch   139:  1468 flows |   226 attacks | acc 0.9993 | latency p50 12821.0 ms, p95 16122.0 ms
+batch   140:  2090 flows |   367 attacks | acc 0.9990 | latency p50 8855.7 ms, p95 13555.7 ms
+batch   141:   901 flows |   153 attacks | acc 0.9989 | latency p50 5298.9 ms, p95 7323.9 ms
+batch   142:   691 flows |   113 attacks | acc 0.9986 | latency p50 2722.3 ms, p95 4277.3 ms
+batch   143:   282 flows |    41 attacks | acc 1.0000 | latency p50 4453.2 ms, p95 5082.2 ms
+batch   144:   798 flows |   147 attacks | acc 0.9987 | latency p50 2828.4 ms, p95 4559.4 ms
+batch   145:   201 flows |    40 attacks | acc 1.0000 | latency p50 1215.3 ms, p95 1665.3 ms
+batch   146:   212 flows |    28 attacks | acc 1.0000 | latency p50 2089.5 ms, p95 2564.5 ms
+batch   147:   401 flows |    54 attacks | acc 1.0000 | latency p50 1858.6 ms, p95 2758.6 ms
+batch   148:   400 flows |    61 attacks | acc 1.0000 | latency p50 1654.8 ms, p95 2554.8 ms
+batch   149:   399 flows |    76 attacks | acc 0.9975 | latency p50 1671.9 ms, p95 2571.9 ms
+batch   150:   402 flows |    78 attacks | acc 0.9975 | latency p50 1719.3 ms, p95 2619.3 ms
+batch   151:   400 flows |    81 attacks | acc 1.0000 | latency p50 2022.9 ms, p95 2921.9 ms
+batch   152:   398 flows |    73 attacks | acc 1.0000 | latency p50 1998.6 ms, p95 2893.6 ms
+batch   153:   400 flows |    67 attacks | acc 1.0000 | latency p50 1737.0 ms, p95 2637.0 ms
+batch   154:   399 flows |    63 attacks | acc 1.0000 | latency p50 1713.4 ms, p95 2613.4 ms
+batch   155:   401 flows |    71 attacks | acc 1.0000 | latency p50 1574.6 ms, p95 2474.6 ms
+batch   156:   398 flows |    72 attacks | acc 1.0000 | latency p50 1655.8 ms, p95 2550.8 ms
+batch   157:   402 flows |    59 attacks | acc 0.9975 | latency p50 2142.3 ms, p95 3042.3 ms
+batch   158:   405 flows |    61 attacks | acc 1.0000 | latency p50 2776.0 ms, p95 3686.0 ms
+batch   159:   413 flows |    75 attacks | acc 0.9976 | latency p50 2895.4 ms, p95 3825.4 ms
+batch   160:   425 flows |    67 attacks | acc 1.0000 | latency p50 2003.9 ms, p95 2958.9 ms
+batch   161:   353 flows |    49 attacks | acc 1.0000 | latency p50 1565.4 ms, p95 2360.4 ms
+batch   162:   402 flows |    67 attacks | acc 0.9950 | latency p50 1751.9 ms, p95 2651.9 ms
+batch   163:   398 flows |    68 attacks | acc 1.0000 | latency p50 1872.2 ms, p95 2767.2 ms
+batch   164:   401 flows |    69 attacks | acc 1.0000 | latency p50 1816.2 ms, p95 2716.2 ms
+batch   165:   400 flows |    59 attacks | acc 0.9975 | latency p50 2272.7 ms, p95 3172.7 ms
+batch   166:   401 flows |    63 attacks | acc 0.9975 | latency p50 3989.1 ms, p95 4889.1 ms
+batch   167:   754 flows |   125 attacks | acc 0.9987 | latency p50 4977.1 ms, p95 6672.1 ms
+batch   168:   697 flows |   105 attacks | acc 1.0000 | latency p50 4714.2 ms, p95 6284.2 ms
+batch   169:   648 flows |   104 attacks | acc 1.0000 | latency p50 3604.3 ms, p95 5059.3 ms
+batch   170:   466 flows |    96 attacks | acc 1.0000 | latency p50 2059.3 ms, p95 3104.3 ms
+batch   171:   235 flows |    50 attacks | acc 1.0000 | latency p50 1607.3 ms, p95 2137.3 ms
+batch   172:   402 flows |    59 attacks | acc 0.9975 | latency p50 1465.9 ms, p95 2365.9 ms
+batch   173:   399 flows |    86 attacks | acc 1.0000 | latency p50 1853.4 ms, p95 2753.4 ms
+batch   174:   401 flows |    69 attacks | acc 1.0000 | latency p50 3535.1 ms, p95 4435.1 ms
+batch   175:   600 flows |   105 attacks | acc 0.9983 | latency p50 6546.4 ms, p95 7896.4 ms
+batch   176:  1295 flows |   227 attacks | acc 0.9985 | latency p50 8130.3 ms, p95 11045.3 ms
+batch   177:  1115 flows |   200 attacks | acc 1.0000 | latency p50 5821.6 ms, p95 8331.6 ms
+batch   178:   814 flows |   171 attacks | acc 1.0000 | latency p50 5270.1 ms, p95 7100.1 ms
+batch   179:   707 flows |   120 attacks | acc 0.9958 | latency p50 3863.4 ms, p95 5453.4 ms
+batch   180:   467 flows |    94 attacks | acc 0.9979 | latency p50 2534.0 ms, p95 3584.0 ms
+batch   181:   406 flows |    72 attacks | acc 1.0000 | latency p50 1986.3 ms, p95 2886.3 ms
+batch   182:   284 flows |    42 attacks | acc 1.0000 | latency p50 3027.6 ms, p95 3662.6 ms
+batch   183:   616 flows |   109 attacks | acc 0.9984 | latency p50 4248.7 ms, p95 5633.7 ms
+batch   184:   672 flows |   108 attacks | acc 0.9985 | latency p50 4475.9 ms, p95 5985.9 ms
+batch   185:   647 flows |   117 attacks | acc 1.0000 | latency p50 5976.0 ms, p95 7431.0 ms
+batch   186:  1058 flows |   182 attacks | acc 0.9991 | latency p50 5157.6 ms, p95 8358.6 ms
+batch   187:   781 flows |   133 attacks | acc 1.0000 | latency p50 3639.8 ms, p95 5394.8 ms
+batch   188:   468 flows |    80 attacks | acc 1.0000 | latency p50 4165.1 ms, p95 5215.1 ms
+batch   189:   693 flows |   112 attacks | acc 1.0000 | latency p50 3432.3 ms, p95 4992.3 ms
+batch   190:   396 flows |    73 attacks | acc 1.0000 | latency p50 4226.1 ms, p95 5116.1 ms
+batch   191:   935 flows |   160 attacks | acc 1.0000 | latency p50 5855.0 ms, p95 7951.0 ms
+batch   192:   811 flows |   149 attacks | acc 0.9951 | latency p50 4964.6 ms, p95 6789.6 ms
+batch   193:   659 flows |   112 attacks | acc 0.9985 | latency p50 2433.4 ms, p95 3918.4 ms
+batch   194:   217 flows |    39 attacks | acc 1.0000 | latency p50 1361.5 ms, p95 1851.5 ms
+batch   195:   362 flows |    76 attacks | acc 1.0000 | latency p50 1516.1 ms, p95 2326.1 ms
+batch   196:   401 flows |    79 attacks | acc 1.0000 | latency p50 1508.1 ms, p95 2409.1 ms
+batch   197:   402 flows |    66 attacks | acc 1.0000 | latency p50 2070.2 ms, p95 2970.2 ms
+batch   198:   399 flows |    65 attacks | acc 0.9975 | latency p50 2270.3 ms, p95 3170.3 ms
+batch   199:   399 flows |    72 attacks | acc 1.0000 | latency p50 1723.8 ms, p95 2623.8 ms
+batch   200:   400 flows |    75 attacks | acc 1.0000 | latency p50 1744.5 ms, p95 2644.5 ms
+batch   201:   404 flows |    73 attacks | acc 0.9975 | latency p50 1842.1 ms, p95 2748.1 ms
+batch   202:   397 flows |    64 attacks | acc 1.0000 | latency p50 2212.5 ms, p95 3107.5 ms
+batch   203:   400 flows |    79 attacks | acc 1.0000 | latency p50 1684.3 ms, p95 2584.3 ms
+batch   204:   402 flows |    74 attacks | acc 0.9975 | latency p50 2164.0 ms, p95 3064.0 ms
+batch   205:   400 flows |    67 attacks | acc 0.9950 | latency p50 2178.9 ms, p95 3078.9 ms
+batch   206:   400 flows |    64 attacks | acc 1.0000 | latency p50 1686.4 ms, p95 2586.4 ms
+batch   207:   399 flows |    86 attacks | acc 0.9975 | latency p50 1663.1 ms, p95 2563.1 ms
+batch   208:   405 flows |    66 attacks | acc 1.0000 | latency p50 2323.5 ms, p95 3233.5 ms
+batch   209:   502 flows |    87 attacks | acc 1.0000 | latency p50 8716.4 ms, p95 9841.4 ms
+batch   210:  1693 flows |   287 attacks | acc 0.9982 | latency p50 7207.5 ms, p95 11017.5 ms
+batch   211:   712 flows |   122 attacks | acc 0.9986 | latency p50 2715.4 ms, p95 4315.4 ms
+batch   212:   654 flows |   134 attacks | acc 1.0000 | latency p50 2581.2 ms, p95 4051.2 ms
+batch   213:   261 flows |    56 attacks | acc 1.0000 | latency p50 4415.5 ms, p95 5000.5 ms
+batch   214:  1010 flows |   151 attacks | acc 0.9990 | latency p50 6583.5 ms, p95 8776.5 ms
+batch   215:   957 flows |   161 attacks | acc 0.9990 | latency p50 3636.8 ms, p95 5792.8 ms
+batch   216:   340 flows |    57 attacks | acc 0.9971 | latency p50 1610.6 ms, p95 2375.6 ms
+batch   217:   284 flows |    52 attacks | acc 1.0000 | latency p50 1745.7 ms, p95 2380.7 ms
+batch   218:   389 flows |    68 attacks | acc 1.0000 | latency p50 2072.0 ms, p95 2947.0 ms
+batch   219:   412 flows |    78 attacks | acc 0.9976 | latency p50 4897.9 ms, p95 5821.9 ms
+batch   220:   998 flows |   195 attacks | acc 0.9980 | latency p50 6238.7 ms, p95 8483.7 ms
+batch   221:   889 flows |   155 attacks | acc 0.9989 | latency p50 3145.5 ms, p95 5145.5 ms
+batch   222:   255 flows |    51 attacks | acc 1.0000 | latency p50 1554.6 ms, p95 2129.6 ms
+batch   223:   256 flows |    54 attacks | acc 1.0000 | latency p50 1653.9 ms, p95 2228.9 ms
+batch   224:   411 flows |    77 attacks | acc 1.0000 | latency p50 7847.7 ms, p95 8772.7 ms
+batch   225:  1669 flows |   284 attacks | acc 0.9976 | latency p50 8631.2 ms, p95 12386.2 ms
+batch   226:  1094 flows |   182 attacks | acc 0.9973 | latency p50 3838.2 ms, p95 6298.2 ms
+batch   227:   426 flows |    71 attacks | acc 0.9977 | latency p50 5617.8 ms, p95 6575.8 ms
+batch   228:  1060 flows |   193 attacks | acc 0.9962 | latency p50 7186.0 ms, p95 9571.0 ms
+batch   229:  1105 flows |   197 attacks | acc 1.0000 | latency p50 6316.3 ms, p95 8801.3 ms
+batch   230:   789 flows |   129 attacks | acc 1.0000 | latency p50 5592.7 ms, p95 7367.7 ms
+batch   231:   992 flows |   153 attacks | acc 0.9980 | latency p50 8210.1 ms, p95 10440.1 ms
+batch   232:  1350 flows |   234 attacks | acc 1.0000 | latency p50 8860.4 ms, p95 11895.4 ms
+batch   233:  1334 flows |   236 attacks | acc 1.0000 | latency p50 7343.2 ms, p95 10343.2 ms
+batch   234:   915 flows |   151 attacks | acc 0.9978 | latency p50 6728.8 ms, p95 8788.8 ms
+batch   235:  1417 flows |   240 attacks | acc 1.0000 | latency p50 8338.4 ms, p95 11528.4 ms
+batch   236:  1170 flows |   200 attacks | acc 0.9983 | latency p50 9972.0 ms, p95 12602.0 ms
+batch   237:  1891 flows |   314 attacks | acc 0.9995 | latency p50 11499.7 ms, p95 15815.7 ms
+batch   238:  1561 flows |   262 attacks | acc 0.9994 | latency p50 6897.0 ms, p95 10407.0 ms
+batch   239:   684 flows |   119 attacks | acc 0.9985 | latency p50 2736.4 ms, p95 4271.4 ms
+batch   240:   289 flows |    55 attacks | acc 1.0000 | latency p50 1736.2 ms, p95 2386.2 ms
+batch   241:   285 flows |    55 attacks | acc 1.0000 | latency p50 3715.3 ms, p95 4355.3 ms
+batch   242:   846 flows |   141 attacks | acc 0.9965 | latency p50 7277.8 ms, p95 9158.8 ms
+batch   243:  1256 flows |   219 attacks | acc 0.9992 | latency p50 8637.6 ms, p95 11462.6 ms
+batch   244:  1488 flows |   249 attacks | acc 0.9987 | latency p50 8570.4 ms, p95 11915.4 ms
+batch   245:  1108 flows |   200 attacks | acc 1.0000 | latency p50 5990.0 ms, p95 8479.0 ms
+batch   246:   714 flows |   130 attacks | acc 1.0000 | latency p50 6020.9 ms, p95 7624.9 ms
+batch   247:  1133 flows |   178 attacks | acc 0.9982 | latency p50 9284.5 ms, p95 12593.5 ms
+batch   248:  1711 flows |   297 attacks | acc 0.9971 | latency p50 7558.3 ms, p95 11408.3 ms
+batch   249:   780 flows |   105 attacks | acc 1.0000 | latency p50 5248.8 ms, p95 7003.8 ms
+batch   250:   970 flows |   166 attacks | acc 0.9979 | latency p50 9576.6 ms, p95 11756.6 ms
+batch   251:  1812 flows |   332 attacks | acc 0.9989 | latency p50 8957.0 ms, p95 13032.0 ms
+batch   252:  1070 flows |   199 attacks | acc 1.0000 | latency p50 3704.7 ms, p95 6154.7 ms
+batch   253:   290 flows |    52 attacks | acc 1.0000 | latency p50 1324.4 ms, p95 1974.4 ms
+batch   254:   395 flows |    72 attacks | acc 1.0000 | latency p50 4234.6 ms, p95 5124.6 ms
+batch   255:  1208 flows |   209 attacks | acc 0.9983 | latency p50 10126.5 ms, p95 12841.5 ms
+batch   256:  1590 flows |   250 attacks | acc 0.9987 | latency p50 7697.6 ms, p95 11272.6 ms
+batch   257:   828 flows |   142 attacks | acc 1.0000 | latency p50 3394.7 ms, p95 5254.7 ms
+batch   258:   376 flows |    60 attacks | acc 0.9947 | latency p50 2313.5 ms, p95 3158.5 ms
+batch   259:   405 flows |    70 attacks | acc 1.0000 | latency p50 4905.0 ms, p95 5815.0 ms
+batch   260:   938 flows |   165 attacks | acc 0.9989 | latency p50 4862.3 ms, p95 6971.3 ms
+batch   261:   607 flows |    99 attacks | acc 1.0000 | latency p50 6448.8 ms, p95 7813.8 ms
+batch   262:  1065 flows |   171 attacks | acc 0.9981 | latency p50 6997.5 ms, p95 9392.5 ms
+batch   263:  1076 flows |   177 attacks | acc 0.9991 | latency p50 6488.0 ms, p95 8907.0 ms
+batch   264:   862 flows |   160 attacks | acc 1.0000 | latency p50 5597.9 ms, p95 7532.9 ms
+batch   265:  1525 flows |   288 attacks | acc 1.0000 | latency p50 9253.4 ms, p95 12684.4 ms
+batch   266:  1435 flows |   228 attacks | acc 0.9993 | latency p50 7991.1 ms, p95 11101.1 ms
+batch   267:   969 flows |   175 attacks | acc 0.9979 | latency p50 8879.8 ms, p95 11059.8 ms
+batch   268:  1447 flows |   260 attacks | acc 0.9993 | latency p50 6162.2 ms, p95 9417.2 ms
+batch   269:   600 flows |   110 attacks | acc 0.9983 | latency p50 2445.5 ms, p95 3795.5 ms
+batch   270:   277 flows |    45 attacks | acc 1.0000 | latency p50 1440.2 ms, p95 2065.2 ms
+batch   271:   400 flows |    66 attacks | acc 1.0000 | latency p50 8594.2 ms, p95 9494.2 ms
+batch   272:  2189 flows |   354 attacks | acc 0.9982 | latency p50 8623.0 ms, p95 13548.0 ms
+batch   273:   920 flows |   173 attacks | acc 1.0000 | latency p50 4493.5 ms, p95 6571.5 ms
+batch   274:   501 flows |    95 attacks | acc 0.9960 | latency p50 3855.9 ms, p95 4980.9 ms
+batch   275:   577 flows |   104 attacks | acc 1.0000 | latency p50 2541.9 ms, p95 3841.9 ms
+batch   276:   279 flows |    44 attacks | acc 0.9964 | latency p50 1630.8 ms, p95 2260.8 ms
+batch   277:   364 flows |    79 attacks | acc 1.0000 | latency p50 5043.9 ms, p95 5858.9 ms
+batch   278:   980 flows |   152 attacks | acc 1.0000 | latency p50 5167.2 ms, p95 7372.2 ms
+batch   279:   644 flows |   109 attacks | acc 1.0000 | latency p50 2470.6 ms, p95 3915.6 ms
+batch   280:   374 flows |    56 attacks | acc 1.0000 | latency p50 1631.1 ms, p95 2471.1 ms
+batch   281:   412 flows |    77 attacks | acc 1.0000 | latency p50 1877.7 ms, p95 2802.7 ms
+batch   282:   401 flows |    68 attacks | acc 1.0000 | latency p50 3542.0 ms, p95 4442.0 ms
+batch   283:   959 flows |   156 attacks | acc 0.9990 | latency p50 6594.4 ms, p95 8755.4 ms
+batch   284:   935 flows |   165 attacks | acc 1.0000 | latency p50 3327.6 ms, p95 5432.6 ms
+batch   285:   257 flows |    41 attacks | acc 1.0000 | latency p50 1153.0 ms, p95 1733.0 ms
+batch   286:   247 flows |    39 attacks | acc 1.0000 | latency p50 1282.7 ms, p95 1837.7 ms
+batch   287:   400 flows |    68 attacks | acc 1.0000 | latency p50 1848.3 ms, p95 2748.3 ms
+batch   288:   400 flows |    64 attacks | acc 1.0000 | latency p50 6451.7 ms, p95 7351.7 ms
+batch   289:  1337 flows |   243 attacks | acc 0.9978 | latency p50 7311.7 ms, p95 10321.7 ms
+batch   290:   928 flows |   121 attacks | acc 1.0000 | latency p50 3108.0 ms, p95 5193.0 ms
+batch   291:   229 flows |    39 attacks | acc 1.0000 | latency p50 1154.9 ms, p95 1654.9 ms
+batch   292:   309 flows |    57 attacks | acc 1.0000 | latency p50 1378.8 ms, p95 2073.8 ms
+batch   293:   401 flows |    79 attacks | acc 1.0000 | latency p50 2209.8 ms, p95 3109.8 ms
+batch   294:   580 flows |    76 attacks | acc 1.0000 | latency p50 8186.7 ms, p95 9491.7 ms
+batch   295:  1753 flows |   291 attacks | acc 1.0000 | latency p50 8741.4 ms, p95 12686.4 ms
+batch   296:  1132 flows |   206 attacks | acc 1.0000 | latency p50 5655.0 ms, p95 8200.0 ms
+batch   297:   691 flows |   123 attacks | acc 0.9986 | latency p50 4238.8 ms, p95 5793.8 ms
+batch   298:   559 flows |    79 attacks | acc 1.0000 | latency p50 4427.6 ms, p95 5687.6 ms
+batch   299:   704 flows |   122 attacks | acc 0.9986 | latency p50 14791.3 ms, p95 16371.3 ms
+batch   300:  3001 flows |   538 attacks | acc 0.9987 | latency p50 11405.5 ms, p95 18161.5 ms
+batch   301:  1062 flows |   171 attacks | acc 1.0000 | latency p50 4217.8 ms, p95 6602.8 ms
+batch   302:   369 flows |    62 attacks | acc 0.9973 | latency p50 1664.7 ms, p95 2494.7 ms
+batch   303:   208 flows |    38 attacks | acc 1.0000 | latency p50 2431.0 ms, p95 2896.0 ms
+batch   304:   455 flows |    72 attacks | acc 0.9978 | latency p50 10318.8 ms, p95 11343.8 ms
+batch   305:  2464 flows |   436 attacks | acc 0.9988 | latency p50 12955.7 ms, p95 18456.7 ms
+batch   306:  1669 flows |   293 attacks | acc 0.9982 | latency p50 10100.5 ms, p95 13855.5 ms
+batch   307:  1413 flows |   255 attacks | acc 0.9979 | latency p50 7121.1 ms, p95 10301.1 ms
+batch   308:   821 flows |   148 attacks | acc 0.9988 | latency p50 7225.1 ms, p95 9070.1 ms
+batch   309:  1278 flows |   218 attacks | acc 1.0000 | latency p50 10522.0 ms, p95 13318.0 ms
+batch   310:  1739 flows |   291 attacks | acc 1.0000 | latency p50 9043.6 ms, p95 12958.6 ms
+batch   311:  1053 flows |   193 attacks | acc 0.9991 | latency p50 4936.5 ms, p95 7306.5 ms
+batch   312:   575 flows |   110 attacks | acc 1.0000 | latency p50 8149.8 ms, p95 9443.8 ms
+batch   313:  1670 flows |   312 attacks | acc 0.9994 | latency p50 11909.6 ms, p95 15666.6 ms
+batch   314:  1963 flows |   353 attacks | acc 0.9990 | latency p50 12155.7 ms, p95 16574.7 ms
+batch   315:  1724 flows |   311 attacks | acc 1.0000 | latency p50 12567.3 ms, p95 16442.3 ms
+batch   316:  2079 flows |   350 attacks | acc 1.0000 | latency p50 17845.8 ms, p95 22525.8 ms
+batch   317:  3210 flows |   533 attacks | acc 0.9988 | latency p50 13357.3 ms, p95 20444.3 ms
+batch   318:  1247 flows |   212 attacks | acc 1.0000 | latency p50 3910.7 ms, p95 6715.7 ms
+batch   319:   241 flows |    48 attacks | acc 1.0000 | latency p50 1353.3 ms, p95 1893.3 ms
+batch   320:   403 flows |    82 attacks | acc 1.0000 | latency p50 2389.6 ms, p95 3294.6 ms
+batch   321:   401 flows |    62 attacks | acc 0.9975 | latency p50 8448.8 ms, p95 9348.8 ms
+batch   322:  1721 flows |   296 attacks | acc 0.9988 | latency p50 14149.2 ms, p95 18017.2 ms
+batch   323:  2250 flows |   378 attacks | acc 0.9987 | latency p50 8536.1 ms, p95 13596.1 ms
+batch   324:   668 flows |   115 attacks | acc 1.0000 | latency p50 3805.3 ms, p95 5305.3 ms
+batch   325:   515 flows |    84 attacks | acc 0.9981 | latency p50 2648.3 ms, p95 3808.3 ms
+batch   326:   323 flows |    51 attacks | acc 0.9969 | latency p50 8692.3 ms, p95 9417.3 ms
+batch   327:  2061 flows |   342 attacks | acc 0.9995 | latency p50 15695.5 ms, p95 20330.5 ms
+batch   328:  2409 flows |   437 attacks | acc 0.9996 | latency p50 9402.3 ms, p95 14893.3 ms
+batch   329:   907 flows |   173 attacks | acc 1.0000 | latency p50 4288.9 ms, p95 6328.9 ms
+batch   330:   468 flows |    73 attacks | acc 0.9979 | latency p50 2881.8 ms, p95 3931.8 ms
+batch   331:   450 flows |    81 attacks | acc 1.0000 | latency p50 11284.9 ms, p95 12294.9 ms
+batch   332:  2385 flows |   436 attacks | acc 0.9987 | latency p50 13855.5 ms, p95 19220.5 ms
+batch   333:  1964 flows |   349 attacks | acc 0.9995 | latency p50 10086.9 ms, p95 14501.9 ms
+batch   334:  1321 flows |   232 attacks | acc 1.0000 | latency p50 10095.3 ms, p95 13065.3 ms
+batch   335:  1948 flows |   353 attacks | acc 1.0000 | latency p50 23208.6 ms, p95 27769.6 ms
+batch   336:  4611 flows |   850 attacks | acc 0.9983 | latency p50 15992.8 ms, p95 26504.8 ms
+batch   337:  1239 flows |   232 attacks | acc 0.9984 | latency p50 4500.7 ms, p95 7290.7 ms
+batch   338:   410 flows |    58 attacks | acc 0.9976 | latency p50 2223.0 ms, p95 3143.0 ms
+batch   339:   296 flows |    42 attacks | acc 1.0000 | latency p50 1504.6 ms, p95 2169.6 ms
+batch   340:   192 flows |    37 attacks | acc 1.0000 | latency p50 1692.2 ms, p95 2122.2 ms
+batch   341:   324 flows |    48 attacks | acc 1.0000 | latency p50 1539.0 ms, p95 2264.0 ms
+batch   342:   400 flows |    71 attacks | acc 1.0000 | latency p50 2448.8 ms, p95 3348.8 ms
+batch   343:   402 flows |    69 attacks | acc 1.0000 | latency p50 2012.4 ms, p95 2912.4 ms
+batch   344:   398 flows |    67 attacks | acc 0.9975 | latency p50 6939.4 ms, p95 7834.4 ms
+batch   345:  1387 flows |   242 attacks | acc 0.9986 | latency p50 8634.4 ms, p95 11754.4 ms
+batch   346:  1262 flows |   229 attacks | acc 0.9992 | latency p50 5284.1 ms, p95 8119.1 ms
+batch   347:   522 flows |    93 attacks | acc 0.9981 | latency p50 2101.7 ms, p95 3271.7 ms
+batch   348:   221 flows |    42 attacks | acc 1.0000 | latency p50 2037.0 ms, p95 2532.0 ms
+batch   349:   364 flows |    68 attacks | acc 1.0000 | latency p50 1751.1 ms, p95 2496.1 ms
+batch   350:   258 flows |    42 attacks | acc 1.0000 | latency p50 1537.7 ms, p95 2118.7 ms
+batch   351:   399 flows |    72 attacks | acc 0.9950 | latency p50 1814.4 ms, p95 2714.4 ms
+batch   352:   401 flows |    69 attacks | acc 1.0000 | latency p50 2810.8 ms, p95 3710.8 ms
+batch   353:   596 flows |   104 attacks | acc 1.0000 | latency p50 15200.0 ms, p95 16540.0 ms
+batch   354:  2958 flows |   528 attacks | acc 0.9990 | latency p50 9245.8 ms, p95 15900.8 ms
+batch   355:   520 flows |    86 attacks | acc 0.9981 | latency p50 3463.1 ms, p95 4633.1 ms
+batch   356:   528 flows |    87 attacks | acc 1.0000 | latency p50 2379.4 ms, p95 3564.4 ms
+batch   357:   303 flows |    54 attacks | acc 1.0000 | latency p50 1783.1 ms, p95 2409.1 ms
+batch   358:   305 flows |    48 attacks | acc 1.0000 | latency p50 2440.4 ms, p95 3125.4 ms
+batch   359:   400 flows |    59 attacks | acc 1.0000 | latency p50 8183.3 ms, p95 9083.3 ms
+batch   360:  1811 flows |   333 attacks | acc 0.9983 | latency p50 11306.1 ms, p95 15381.1 ms
+batch   361:  1696 flows |   297 attacks | acc 0.9982 | latency p50 9048.7 ms, p95 12863.7 ms
+batch   362:  1182 flows |   199 attacks | acc 0.9992 | latency p50 5794.5 ms, p95 8449.5 ms
+batch   363:   654 flows |   120 attacks | acc 1.0000 | latency p50 2277.2 ms, p95 3747.2 ms
+batch   364:   269 flows |    46 attacks | acc 1.0000 | latency p50 1903.9 ms, p95 2508.9 ms
+batch   365:   399 flows |    66 attacks | acc 0.9975 | latency p50 1747.5 ms, p95 2647.5 ms
+batch   366:   402 flows |    63 attacks | acc 1.0000 | latency p50 2610.2 ms, p95 3510.2 ms
+batch   367:   410 flows |    61 attacks | acc 0.9976 | latency p50 8506.5 ms, p95 9426.5 ms
+batch   368:  1754 flows |   306 attacks | acc 1.0000 | latency p50 9667.4 ms, p95 13612.4 ms
+batch   369:  1210 flows |   217 attacks | acc 0.9975 | latency p50 4874.2 ms, p95 7594.2 ms
+batch   370:   454 flows |    71 attacks | acc 1.0000 | latency p50 2236.7 ms, p95 3256.7 ms
+batch   371:   276 flows |    50 attacks | acc 1.0000 | latency p50 2135.5 ms, p95 2755.5 ms
+batch   372:   347 flows |    53 attacks | acc 1.0000 | latency p50 1638.1 ms, p95 2418.1 ms
+batch   373:   355 flows |    85 attacks | acc 1.0000 | latency p50 2135.3 ms, p95 2935.3 ms
+batch   374:   422 flows |    64 attacks | acc 0.9976 | latency p50 7559.5 ms, p95 8505.5 ms
+batch   375:  1731 flows |   272 attacks | acc 0.9988 | latency p50 22746.9 ms, p95 26641.9 ms
+batch   376:  4341 flows |   741 attacks | acc 0.9995 | latency p50 15029.6 ms, p95 24794.6 ms
+batch   377:  1168 flows |   209 attacks | acc 0.9983 | latency p50 4214.5 ms, p95 6839.5 ms
+batch   378:   351 flows |    59 attacks | acc 1.0000 | latency p50 1809.0 ms, p95 2599.0 ms
+batch   379:   401 flows |    68 attacks | acc 1.0000 | latency p50 5682.1 ms, p95 6582.1 ms
+batch   380:  1025 flows |   175 attacks | acc 0.9990 | latency p50 4879.5 ms, p95 7206.5 ms
+batch   381:   778 flows |   159 attacks | acc 0.9987 | latency p50 18660.7 ms, p95 20410.7 ms
+batch   382:  3980 flows |   665 attacks | acc 0.9977 | latency p50 15905.8 ms, p95 24801.8 ms
+batch   383:  1507 flows |   249 attacks | acc 0.9993 | latency p50 5929.8 ms, p95 9319.8 ms
+batch   384:   518 flows |    85 attacks | acc 1.0000 | latency p50 2261.2 ms, p95 3426.2 ms
+batch   385:   269 flows |    59 attacks | acc 1.0000 | latency p50 2507.6 ms, p95 3112.6 ms
+batch   386:   431 flows |    75 attacks | acc 0.9977 | latency p50 4223.2 ms, p95 5193.2 ms
+batch   387:   700 flows |   125 attacks | acc 0.9971 | latency p50 3047.2 ms, p95 4622.2 ms
+batch   388:   337 flows |    67 attacks | acc 0.9970 | latency p50 4730.5 ms, p95 5490.5 ms
+batch   389:  1293 flows |   235 attacks | acc 0.9977 | latency p50 22104.3 ms, p95 24964.3 ms
+batch   390:  3016 flows |   509 attacks | acc 0.9987 | latency p50 17902.8 ms, p95 24687.8 ms

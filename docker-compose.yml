@@ -1,0 +1,18 @@
+services:
+  kafka:
+    image: apache/kafka:4.3.2
+    container_name: kafka
+    ports:
+      - "9092:9092"
+
+  mongodb:
+    image: mongo:8
+    container_name: mongodb
+    ports:
+      # host port 27018: 27017 is already used by the MongoDB Windows service
+      - "27018:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
