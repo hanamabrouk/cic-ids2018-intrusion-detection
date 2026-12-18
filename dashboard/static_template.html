@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIC-IDS2018 · Phase Two streaming dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f6f4; --surface-1: #ffffff; --border: #e4e4e0; --grid: #ececea;
+  --text-primary: #191919; --text-secondary: #666666; --text-tertiary: #8a8a8a;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  --seq-lo: #cce3fd; --seq-hi: #0e3d7e;
+  --critical: #dc3c3d; --good: #0aac23;
+  --accent: #257de0; --wash: rgba(37,125,224,.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #111111; --surface-1: #191919; --border: #2e2e2e; --grid: #262626;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --text-tertiary: #7a7a7a;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+    --seq-lo: #1e2d42; --seq-hi: #84b9f3;
+    --accent: #338ced; --wash: rgba(51,140,237,.12);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #111111; --surface-1: #191919; --border: #2e2e2e; --grid: #262626;
+  --text-primary: #efefef; --text-secondary: #9c9c9c; --text-tertiary: #7a7a7a;
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+  --seq-lo: #1e2d42; --seq-hi: #84b9f3;
+  --accent: #338ced; --wash: rgba(51,140,237,.12);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text-primary);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 24px 24px 48px; }
+header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; letter-spacing: -.01em; }
+.sub { color: var(--text-secondary); margin: 0; }
+button, select { font: inherit; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--text-tertiary); }
+button.on { background: var(--wash); border-color: var(--accent); }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 14px;
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px;
+  position: sticky; top: 8px; z-index: 5; }
+.filters label { color: var(--text-secondary); font-size: 12px; display: block; margin-bottom: 2px; }
+.fgroup { display: flex; flex-direction: column; }
+.row { display: flex; gap: 6px; align-items: center; }
+input[type=range] { accent-color: var(--accent); width: 160px; }
+.tval { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 64px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.kpi { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.kpi .k { color: var(--text-secondary); font-size: 12px; }
+.kpi .v { font-size: 22px; white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; margin: 2px 0; }
+.kpi .d { color: var(--text-tertiary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px 10px; min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card h2 { font-size: 15px; margin: 0; font-weight: 620; }
+.card .note { color: var(--text-secondary); font-size: 12.5px; margin: 2px 0 6px; }
+.card .head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.card .head button { font-size: 12px; padding: 3px 8px; white-space: nowrap; }
+.plot { width: 100%; height: 300px; }
+.tbl { display: none; max-height: 320px; overflow: auto; margin: 6px 0; }
+.tbl.show { display: block; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { color: var(--text-secondary); font-weight: 560; position: sticky; top: 0; background: var(--surface-1); cursor: pointer; }
+th:first-child, td:first-child, td.txt { text-align: left; }
+.errs { max-height: 420px; overflow: auto; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin: 2px 0 0; flex-wrap: wrap; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+  background: var(--c); margin-right: 5px; vertical-align: -1px; }
+.legend span.line::before { height: 2px; width: 14px; border-radius: 1px; vertical-align: 3px; }
+footer { color: var(--text-secondary); font-size: 12.5px; margin-top: 22px; }
+footer li { margin: 3px 0; }
+code { font-size: 12px; background: var(--wash); padding: 1px 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>CIC-IDS2018 · streaming intrusion detection</h1>
+    <p class="sub" id="runinfo"></p>
+  </div>
+  <button id="theme" title="Switch light / dark">Theme</button>
+</header>
+
+<div class="filters" role="group" aria-label="Filters for every panel">
+  <div class="fgroup">
+    <label>Time range (processed_at, UTC)</label>
+    <div class="row">
+      <button data-preset="all" class="on">Whole run</button>
+      <button data-preset="first5">First 5 min</button>
+      <button data-preset="last5">Last 5 min</button>
+    </div>
+  </div>
+  <div class="fgroup">
+    <label for="t0">From <span class="tval" id="t0v"></span> to <span class="tval" id="t1v"></span></label>
+    <div class="row"><input type="range" id="t0" aria-label="Start time"><input type="range" id="t1" aria-label="End time"></div>
+  </div>
+  <div class="fgroup">
+    <label for="cls">True class</label>
+    <select id="cls"></select>
+  </div>
+  <div class="fgroup">
+    <label for="thr">Alert threshold on attack probability: <span class="tval" id="thrv"></span></label>
+    <div class="row"><input type="range" id="thr" min="5" max="95" step="1" value="50"><button id="thrReset">0.50 (model)</button></div>
+  </div>
+</div>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="grid">
+  <section class="card"><div class="head"><div><h2>Throughput</h2>
+    <p class="note">Flows scored per second, per 10 s window. Drag across the chart to zoom the time range for every panel.</p></div>
+    <button data-t="tp">Table</button></div>
+    <div class="legend"><span style="--c:var(--series-1)">Benign</span><span style="--c:var(--series-2)">Attack (true label)</span></div>
+    <div class="plot" id="tp"></div><div class="tbl" id="tp-t"></div></section>
+
+  <section class="card"><div class="head"><div><h2>End-to-end latency</h2>
+    <p class="note">Producer send → MongoDB write, per flow, percentiles per 10 s window. Spikes follow large backlog batches.</p></div>
+    <button data-t="lt">Table</button></div>
+    <div class="plot" id="lt"></div><div class="tbl" id="lt-t"></div></section>
+
+  <section class="card"><div class="head"><div><h2>Confusion matrix</h2>
+    <p class="note">Attack is the positive class. Counts at the selected threshold.</p></div>
+    <button data-t="cm">Table</button></div>
+    <div class="plot" id="cm"></div><div class="tbl" id="cm-t"></div></section>
+
+  <section class="card"><div class="head"><div><h2>Detection rate by class</h2>
+    <p class="note">Share of each true class labelled correctly: recall for attacks, true-negative rate for Benign.</p></div>
+    <button data-t="pc">Table</button></div>
+    <div class="plot" id="pc"></div><div class="tbl" id="pc-t"></div></section>
+
+  <section class="card"><div class="head"><div><h2>Precision, recall and F1 by threshold</h2>
+    <p class="note">What moving the alert threshold would trade. The dashed line is the current threshold.</p></div>
+    <button data-t="th">Table</button></div>
+    <div class="plot" id="th"></div><div class="tbl" id="th-t"></div></section>
+
+  <section class="card"><div class="head"><div><h2>Attack probability by true class</h2>
+    <p class="note">Model confidence, 0.05-wide bins, log scale. Benign mass near 0 and attack mass near 1 means clean separation.</p></div>
+    <button data-t="pd">Table</button></div>
+    <div class="legend"><span style="--c:var(--series-1)">Benign</span><span style="--c:var(--series-2)">Attack</span></div>
+    <div class="plot" id="pd"></div><div class="tbl" id="pd-t"></div></section>
+
+  <section class="card"><div class="head"><div><h2>Micro-batches: size vs latency</h2>
+    <p class="note">One dot per Spark micro-batch in the time range (class filter does not apply). Bigger batches wait longer.</p></div>
+    <button data-t="bt">Table</button></div>
+    <div class="plot" id="bt"></div><div class="tbl" id="bt-t"></div></section>
+
+  <section class="card"><div class="head"><div><h2>Traffic by destination port</h2>
+    <p class="note">Context only: <code>dst_port</code> is <b>not</b> a model input (every attack in these days hits port 80).</p></div>
+    <button data-t="pt">Table</button></div>
+    <div class="legend"><span style="--c:var(--series-1)">Benign</span><span style="--c:var(--series-2)">Attack</span></div>
+    <div class="plot" id="pt"></div><div class="tbl" id="pt-t"></div></section>
+
+  <section class="card wide"><div class="head"><div><h2>Misclassified flows</h2>
+    <p class="note" id="errnote"></p></div></div>
+    <div class="errs" id="errs"></div></section>
+</div>
+
+<footer>
+  <ul>
+    <li>Every number is computed from the per-flow predictions (one MongoDB document per flow), never by averaging per-batch averages.</li>
+    <li>Latency percentiles are read from 0.25 s bins, so they are accurate to about ±0.13 s.</li>
+    <li>The 20 % holdout replayed here comes from the same two capture days as the training data, so these scores describe this traffic mix, not unseen networks.</li>
+    <li id="built"></li>
+  </ul>
+</footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+(function () {
+  "use strict";
+  const M = DATA.meta, L = M.labels, NB = M.n_buckets, BS = M.bucket_s;
+  const BENIGN = L.findIndex(l => l.toLowerCase() === "benign");
+  const isAtk = li => li !== BENIGN;
+  const T0 = new Date(M.t0).getTime();
+  const fmt = n => n.toLocaleString("en-US");
+  const pct = (x, d = 2) => (x === null || isNaN(x)) ? "—" : (x * 100).toFixed(d) + "%";
+  const hms = b => new Date(T0 + b * BS * 1000).toISOString().slice(11, 19);
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const $ = id => document.getElementById(id);
+
+  const st = { b0: 0, b1: NB - 1, cls: -1, thr: 50 };
+
+  // ---------- controls
+  const s0 = $("t0"), s1 = $("t1");
+  [s0, s1].forEach(s => { s.min = 0; s.max = NB - 1; s.step = 1; });
+  s0.value = 0; s1.value = NB - 1;
+  const cls = $("cls");
+  [["-1", "All classes"], ...L.map((l, i) => [String(i), l])].forEach(([v, t]) => {
+    const o = document.createElement("option"); o.value = v; o.textContent = t; cls.appendChild(o);
+  });
+  function setPreset(name) {
+    document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("on", b.dataset.preset === name));
+  }
+  function setRange(b0, b1, preset) {
+    st.b0 = Math.max(0, Math.min(b0, NB - 1)); st.b1 = Math.max(st.b0, Math.min(b1, NB - 1));
+    s0.value = st.b0; s1.value = st.b1; setPreset(preset || ""); render();
+  }
+  s0.oninput = () => setRange(+s0.value, Math.max(+s0.value, +s1.value));
+  s1.oninput = () => setRange(Math.min(+s0.value, +s1.value), +s1.value);
+  document.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
+    const w = Math.round(300 / BS);
+    if (b.dataset.preset === "all") setRange(0, NB - 1, "all");
+    if (b.dataset.preset === "first5") setRange(0, w - 1, "first5");
+    if (b.dataset.preset === "last5") setRange(NB - w, NB - 1, "last5");
+  });
+  cls.onchange = () => { st.cls = +cls.value; render(); };
+  $("thr").oninput = e => { st.thr = +e.target.value; render(); };
+  $("thrReset").onclick = () => { st.thr = 50; $("thr").value = 50; render(); };
+  document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
+    const t = $(b.dataset.t + "-t"); t.classList.toggle("show"); b.classList.toggle("on");
+  });
+  $("theme").onclick = () => {
+    const dark = css("color-scheme") === "dark";
+    document.documentElement.dataset.theme = dark ? "light" : "dark"; render();
+  };
+
+  // ---------- aggregation for the current filter
+  const inRange = b => b >= st.b0 && b <= st.b1;
+  const inCls = li => st.cls < 0 || li === st.cls;
+  function aggregate() {
+    const thrP = st.thr * 100;                    // probabilities are stored x10000
+    const c = { tp: 0, fp: 0, fn: 0, tn: 0 };
+    const perCls = L.map(() => ({ n: 0, ok: 0 }));
+    const histB = new Float64Array(10001), histA = new Float64Array(10001);
+    const tl = Array.from({ length: NB }, () => ({ ben: 0, atk: 0 }));
+    for (const [b, li, p, n] of DATA.cube) {
+      if (!inCls(li)) continue;
+      if (isAtk(li)) tl[b].atk += n; else tl[b].ben += n;
+      if (!inRange(b)) continue;
+      const flag = p >= thrP, atk = isAtk(li);
+      if (flag && atk) c.tp += n; else if (flag) c.fp += n; else if (atk) c.fn += n; else c.tn += n;
+      perCls[li].n += n; if (flag === atk) perCls[li].ok += n;
+      (atk ? histA : histB)[p] += n;
+    }
+    // latency
+    const latAll = new Map(); const latB = Array.from({ length: NB }, () => new Map());
+    for (const [b, li, l, n] of DATA.lat) {
+      if (!inCls(li)) continue;
+      latB[b].set(l, (latB[b].get(l) || 0) + n);
+      if (inRange(b)) latAll.set(l, (latAll.get(l) || 0) + n);
+    }
+    return { c, perCls, histA, histB, tl, latAll, latB };
+  }
+  function quantile(map, q) {
+    const keys = [...map.keys()].sort((a, b) => a - b);
+    let tot = 0; for (const k of keys) tot += map.get(k);
+    if (!tot) return null;
+    let acc = 0; const target = q * tot;
+    for (const k of keys) { acc += map.get(k); if (acc >= target) return (k + 0.5) * M.lat_bin_ms / 1000; }
+    return null;
+  }
+  function score(c) {
+    const n = c.tp + c.fp + c.fn + c.tn;
+    const prec = c.tp + c.fp ? c.tp / (c.tp + c.fp) : null, rec = c.tp + c.fn ? c.tp / (c.tp + c.fn) : null;
+    const f1 = prec !== null && rec !== null && prec + rec ? 2 * prec * rec / (prec + rec) : null;
+    return { n, acc: n ? (c.tp + c.tn) / n : null, prec, rec, f1, fpr: c.fp + c.tn ? c.fp / (c.fp + c.tn) : null };
+  }
+
+  // ---------- small DOM helpers (labels go in via textContent)
+  function el(tag, text, cls) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
+  function table(target, cols, rows) {
+    const t = el("table"), thead = el("thead"), tr = el("tr");
+    cols.forEach((c, i) => { const th = el("th", c); th.onclick = () => { sortBy(i); }; tr.appendChild(th); });
+    thead.appendChild(tr); t.appendChild(thead);
+    const tb = el("tbody"); t.appendChild(tb);
+    let dir = 1, last = -1;
+    function fill(rs) { tb.replaceChildren(...rs.map(r => { const tr = el("tr"); r.slice(0, cols.length).forEach(v => tr.appendChild(el("td", typeof v === "number" ? fmt(v) : v, typeof v === "string" && isNaN(parseFloat(v)) ? "txt" : ""))); return tr; })); }
+    function sortBy(i) { dir = last === i ? -dir : 1; last = i; fill([...rows].sort((a, b) => { const x = a[i + cols.length] ?? a[i], y = b[i + cols.length] ?? b[i]; return (x > y ? 1 : x < y ? -1 : 0) * dir; })); }
+    fill(rows); target.replaceChildren(t);
+  }
+  function kpi(k, v, d) { const e = el("div", undefined, "kpi"); e.append(el("div", k, "k"), el("div", v, "v"), el("div", d || "", "d")); return e; }
+
+  // ---------- Plotly theme
+  function base(extra) {
+    const tx = css("--text-secondary"), gr = css("--grid");
+    const ax = { gridcolor: gr, zerolinecolor: gr, linecolor: gr, tickfont: { color: tx, size: 11 }, title: { font: { color: tx, size: 12 } }, automargin: true };
+    const lay = { paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", font: { family: "system-ui, sans-serif", color: css("--text-primary"), size: 12 },
+      margin: { l: 56, r: 18, t: 8, b: 40 }, showlegend: false, hovermode: "closest",
+      hoverlabel: { bgcolor: css("--surface-1"), bordercolor: css("--border"), font: { color: css("--text-primary") } },
+      xaxis: { ...ax }, yaxis: { ...ax } };
+    for (const k in extra) lay[k] = (typeof extra[k] === "object" && !Array.isArray(extra[k]) && lay[k]) ? { ...lay[k], ...extra[k] } : extra[k];
+    return lay;
+  }
+  const cfg = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d", "toggleSpikelines"] };
+  // plain UTC strings, so Plotly shows UTC whatever the viewer's time zone
+  const bucketTime = b => new Date(T0 + b * BS * 1000).toISOString().slice(0, 19).replace("T", " ");
+
+  // ---------- render
+  let programmatic = false;
+  function render() {
+    $("t0v").textContent = hms(st.b0); $("t1v").textContent = hms(st.b1 + 1);
+    $("thrv").textContent = (st.thr / 100).toFixed(2);
+    const A = aggregate(), S = score(A.c), C1 = css("--series-1"), C2 = css("--series-2"), C3 = css("--series-3");
+    const secs = (st.b1 - st.b0 + 1) * BS;
+    const atkN = A.c.tp + A.c.fn, flagN = A.c.tp + A.c.fp;
+    const p50 = quantile(A.latAll, .5), p95 = quantile(A.latAll, .95);
+
+    $("kpis").replaceChildren(
+      kpi("Flows scored", fmt(S.n), `${(S.n / secs).toFixed(0)} flows/s over ${Math.round(secs / 60)} min`),
+      kpi("Attacks in traffic", fmt(atkN), S.n ? pct(atkN / S.n, 1) + " of flows (true label)" : ""),
+      kpi("Flagged as attack", fmt(flagN), `threshold ${(st.thr / 100).toFixed(2)}`),
+      kpi("Precision", pct(S.prec), "flagged flows that were attacks"),
+      kpi("Recall", pct(S.rec), "attacks that were caught"),
+      kpi("F1 (attack)", S.f1 === null ? "—" : S.f1.toFixed(4), `accuracy ${pct(S.acc, 3)}`),
+      kpi("False alarms", fmt(A.c.fp), `FPR ${pct(S.fpr, 3)} of benign`),
+      kpi("Missed attacks", fmt(A.c.fn), atkN ? pct(A.c.fn / atkN, 2) + " of attacks" : ""),
+      kpi("Latency p50 / p95 (s)", p50 === null ? "—" : `${p50.toFixed(1)} / ${p95.toFixed(1)}`, "send → stored")
+    );
+
+    // throughput
+    const xs = [], ben = [], atk = [], sel = [];
+    for (let b = 0; b < NB; b++) { xs.push(bucketTime(b)); ben.push(A.tl[b].ben / BS); atk.push(A.tl[b].atk / BS); }
+    const shade = [{ type: "rect", xref: "x", yref: "paper", x0: bucketTime(st.b0), x1: bucketTime(st.b1 + 1), y0: 0, y1: 1, fillcolor: css("--wash"), line: { width: 0 }, layer: "below" }];
+    const ht = "%{x|%H:%M:%S}<br><b>%{y:.1f}</b> flows/s<extra>%{fullData.name}</extra>";
+    programmatic = true;
+    Plotly.react("tp", [
+      { x: xs, y: ben, type: "bar", name: "Benign", marker: { color: C1, line: { color: css("--surface-1"), width: 0.5 } }, hovertemplate: ht },
+      { x: xs, y: atk, type: "bar", name: "Attack", marker: { color: C2, line: { color: css("--surface-1"), width: 0.5 } }, hovertemplate: ht }
+    ], base({ barmode: "stack", bargap: 0.08, hovermode: "x unified", dragmode: "zoom", shapes: shade,
+      xaxis: { type: "date", tickformat: "%H:%M", title: { text: "processed_at (UTC)" } }, yaxis: { title: { text: "flows / s" } } }), cfg)
+      .then(() => { programmatic = false; });
+    table($("tp-t"), ["Window start", "Benign flows/s", "Attack flows/s"],
+      xs.map((x, b) => [hms(b), +ben[b].toFixed(1), +atk[b].toFixed(1)]));
+
+    // latency over time
+    const l50 = [], l95 = [];
+    for (let b = 0; b < NB; b++) { l50.push(quantile(A.latB[b], .5)); l95.push(quantile(A.latB[b], .95)); }
+    const lastI = NB - 1;
+    Plotly.react("lt", [
+      { x: xs, y: l95, type: "scatter", mode: "lines", name: "p95", line: { color: C2, width: 2 }, hovertemplate: "<b>%{y:.1f} s</b> p95<extra></extra>" },
+      { x: xs, y: l50, type: "scatter", mode: "lines", name: "p50", line: { color: C1, width: 2 }, hovertemplate: "<b>%{y:.1f} s</b> p50<extra></extra>" }
+    ], base({ hovermode: "x unified", shapes: shade, margin: { l: 56, r: 40, t: 8, b: 40 },
+      annotations: [{ x: xs[lastI], y: l95[lastI], text: "p95", showarrow: false, xanchor: "left", xshift: 4, font: { color: css("--text-secondary"), size: 11 } },
+                    { x: xs[lastI], y: l50[lastI], text: "p50", showarrow: false, xanchor: "left", xshift: 4, font: { color: css("--text-secondary"), size: 11 } }],
+      xaxis: { type: "date", tickformat: "%H:%M", title: { text: "processed_at (UTC)" } }, yaxis: { title: { text: "seconds" }, rangemode: "tozero" } }), cfg);
+    table($("lt-t"), ["Window start", "p50 (s)", "p95 (s)"], xs.map((x, b) => [hms(b), l50[b] === null ? "—" : l50[b].toFixed(2), l95[b] === null ? "—" : l95[b].toFixed(2)]));
+
+    // confusion matrix
+    const z = [[A.c.fn, A.c.tp], [A.c.tn, A.c.fp]];
+    const zl = z.map(r => r.map(v => Math.log10(v + 1)));
+    const maxL = Math.max(...zl.flat(), 1);
+    const names = [["Missed attacks (FN)", "Caught attacks (TP)"], ["Correct benign (TN)", "False alarms (FP)"]];
+    const textInk = zl.map(r => r.map(v => v / maxL > 0.55 ? "#ffffff" : css("--text-primary")));
+    Plotly.react("cm", [{ type: "heatmap", x: ["Predicted benign", "Predicted attack"], y: ["True attack", "True benign"], z: zl,
+      zmin: 0, zmax: maxL, colorscale: [[0, css("--seq-lo")], [1, css("--seq-hi")]], showscale: false, xgap: 2, ygap: 2,
+      customdata: z.map((r, i) => r.map((v, j) => [fmt(v), names[i][j]])),
+      hovertemplate: "<b>%{customdata[0]}</b> flows<br>%{customdata[1]}<extra></extra>" }],
+      base({ margin: { l: 90, r: 10, t: 8, b: 40 }, xaxis: { side: "bottom", showgrid: false }, yaxis: { showgrid: false },
+        annotations: z.flatMap((r, i) => r.map((v, j) => ({ x: j, y: i, xref: "x", yref: "y", showarrow: false,
+          text: `<b>${fmt(v)}</b><br><span style="font-size:11px">${names[i][j]}</span>`, font: { color: textInk[i][j], size: 15 } }))) }), cfg);
+    table($("cm-t"), ["", "Predicted benign", "Predicted attack"], [["True attack", A.c.fn, A.c.tp], ["True benign", A.c.tn, A.c.fp]]);
+
+    // per class
+    const pcRows = L.map((l, i) => ({ l, ...A.perCls[i] })).filter(r => r.n > 0).sort((a, b) => a.n - b.n);
+    Plotly.react("pc", [{ type: "bar", orientation: "h", y: pcRows.map(r => r.l), x: pcRows.map(r => r.ok / r.n * 100),
+      marker: { color: pcRows.map(r => r.l === L[BENIGN] ? C1 : C2) },
+      text: pcRows.map(r => `${(r.ok / r.n * 100).toFixed(2)}%  ·  ${fmt(r.n - r.ok)} wrong of ${fmt(r.n)}`), textposition: "inside", insidetextanchor: "end",
+      textfont: { color: "#ffffff", size: 11 }, cliponaxis: false,
+      hovertemplate: "%{y}<br><b>%{x:.3f}%</b> correct<extra></extra>" }],
+      base({ margin: { l: 150, r: 18, t: 8, b: 40 }, bargap: 0.35,
+        xaxis: { range: [Math.min(95, ...pcRows.map(r => r.ok / r.n * 100 - 0.5)), 100.05], title: { text: "% labelled correctly (axis starts above 0)" }, ticksuffix: "%" } }), cfg);
+    table($("pc-t"), ["Class", "Flows", "Correct", "Wrong", "Rate"], [...pcRows].reverse().map(r => [r.l, r.n, r.ok, r.n - r.ok, pct(r.ok / r.n, 3)]));
+
+    // threshold curve
+    const cumA = new Float64Array(10002), cumB = new Float64Array(10002);
+    for (let p = 10000; p >= 0; p--) { cumA[p] = cumA[p + 1] + A.histA[p]; cumB[p] = cumB[p + 1] + A.histB[p]; }
+    const totA = cumA[0];
+    const ts = [], P = [], R = [], F = [];
+    for (let t = 5; t <= 95; t++) {
+      const tp = cumA[t * 100], fp = cumB[t * 100];
+      const pr = tp + fp ? tp / (tp + fp) : null, rc = totA ? tp / totA : null;
+      ts.push(t / 100); P.push(pr); R.push(rc); F.push(pr !== null && rc !== null && pr + rc ? 2 * pr * rc / (pr + rc) : null);
+    }
+    const cur = st.thr / 100;
+    const thL = (name, ys, c, dash) => ({ x: ts, y: ys.map(v => v === null ? null : v * 100), type: "scatter", mode: "lines", name, line: { color: c, width: 2, dash },
+      hovertemplate: `${name} <b>%{y:.3f}%</b><extra></extra>` });
+    const lastY = ys => ys[ys.length - 1] === null ? null : ys[ys.length - 1] * 100;
+    Plotly.react("th", [thL("Precision", P, C1), thL("Recall", R, C2), thL("F1", F, C3, "dot")],
+      base({ hovermode: "x unified", margin: { l: 56, r: 70, t: 8, b: 40 },
+        xaxis: { title: { text: "alert threshold" }, range: [0.05, 0.95] }, yaxis: { title: { text: "% (axis starts above 0)" }, ticksuffix: "%" },
+        shapes: [{ type: "line", x0: cur, x1: cur, yref: "paper", y0: 0, y1: 1, line: { color: css("--text-tertiary"), width: 1.5, dash: "dash" } }],
+        annotations: [["Precision", P], ["Recall", R], ["F1", F]].map(([n, ys]) => ({ x: 0.95, y: lastY(ys), text: n, showarrow: false, xanchor: "left", xshift: 4, font: { color: css("--text-secondary"), size: 11 } })) }), cfg);
+    table($("th-t"), ["Threshold", "Precision", "Recall", "F1"], ts.map((t, i) => [t.toFixed(2), pct(P[i], 3), pct(R[i], 3), F[i] === null ? "—" : F[i].toFixed(4)]));
+
+    // probability distribution
+    const bins = 20, hb = new Array(bins).fill(0), ha = new Array(bins).fill(0);
+    for (let p = 0; p <= 10000; p++) { const k = Math.min(bins - 1, Math.floor(p / 500)); hb[k] += A.histB[p]; ha[k] += A.histA[p]; }
+    const bx = hb.map((_, k) => (k * 0.05 + 0.025));
+    const pdh = n => `${n}<br>%{customdata}<br><b>%{y:,}</b> flows<extra></extra>`;
+    const lab = hb.map((_, k) => `${(k * .05).toFixed(2)}–${((k + 1) * .05).toFixed(2)}`);
+    Plotly.react("pd", [
+      { x: bx, y: hb.map(v => v || null), type: "bar", name: "Benign", marker: { color: C1 }, customdata: lab, hovertemplate: pdh("Benign") },
+      { x: bx, y: ha.map(v => v || null), type: "bar", name: "Attack", marker: { color: C2 }, customdata: lab, hovertemplate: pdh("Attack") }
+    ], base({ barmode: "group", bargap: 0.15, bargroupgap: 0.05, xaxis: { title: { text: "attack probability" }, range: [0, 1], dtick: 0.1 },
+      yaxis: { type: "log", title: { text: "flows (log)" } },
+      shapes: [{ type: "line", x0: cur, x1: cur, yref: "paper", y0: 0, y1: 1, line: { color: css("--text-tertiary"), width: 1.5, dash: "dash" } }] }), cfg);
+    table($("pd-t"), ["Probability bin", "Benign", "Attack"], lab.map((l, k) => [l, hb[k], ha[k]]));
+
+    // batches
+    const bsel = DATA.batches.filter(r => inRange(r[1]));
+    Plotly.react("bt", [{ x: bsel.map(r => r[2]), y: bsel.map(r => r[5] / 1000), type: "scatter", mode: "markers",
+      marker: { color: C1, size: 8, opacity: 0.75, line: { color: css("--surface-1"), width: 1 } },
+      customdata: bsel.map(r => [r[0], (r[3] * 100).toFixed(2), (r[4] / 1000).toFixed(1), r[7].toFixed(2)]),
+      hovertemplate: "Batch %{customdata[0]}<br><b>%{x:,}</b> flows · p95 <b>%{y:.1f} s</b><br>p50 %{customdata[2]} s · write %{customdata[3]} s<br>accuracy %{customdata[1]}%<extra></extra>" }],
+      base({ xaxis: { title: { text: "flows in micro-batch" }, rangemode: "tozero" }, yaxis: { title: { text: "p95 latency (s)" }, rangemode: "tozero" } }), cfg);
+    table($("bt-t"), ["Batch", "Flows", "Accuracy", "p50 (s)", "p95 (s)", "max (s)", "write (s)"],
+      bsel.map(r => [String(r[0]), r[2], pct(r[3], 2), (r[4] / 1000).toFixed(2), (r[5] / 1000).toFixed(2), (r[6] / 1000).toFixed(2), r[7].toFixed(2)]));
+
+    // ports
+    const pB = M.ports.map(() => 0), pA = M.ports.map(() => 0);
+    for (const [b, g, li, n] of DATA.ports) { if (!inRange(b) || !inCls(li)) continue; (isAtk(li) ? pA : pB)[g] += n; }
+    const pn = M.ports.map(p => p === "other" ? "other ports" : `${p} (${M.port_proto[p] || "?"})`);
+    const ord = pn.map((_, i) => i).sort((a, b) => (pA[a] + pB[a]) - (pA[b] + pB[b]));
+    const ph = n => `%{y}<br><b>%{x:,}</b> ${n} flows<extra></extra>`;
+    Plotly.react("pt", [
+      { y: ord.map(i => pn[i]), x: ord.map(i => pB[i]), type: "bar", orientation: "h", name: "Benign", marker: { color: C1, line: { color: css("--surface-1"), width: 1 } }, hovertemplate: ph("benign") },
+      { y: ord.map(i => pn[i]), x: ord.map(i => pA[i]), type: "bar", orientation: "h", name: "Attack", marker: { color: C2, line: { color: css("--surface-1"), width: 1 } }, hovertemplate: ph("attack") }
+    ], base({ barmode: "stack", bargap: 0.3, margin: { l: 110, r: 18, t: 8, b: 40 }, xaxis: { title: { text: "flows" } } }), cfg);
+    table($("pt-t"), ["Destination port", "Benign", "Attack"], [...ord].reverse().map(i => [pn[i], pB[i], pA[i]]));
+
+    // misclassified flows at this threshold
+    const thrP = st.thr * 100;
+    const wrong = DATA.flows.filter(f => {
+      const b = Math.floor(f[0] / BS);
+      if (!inRange(b) || !inCls(f[2])) return false;
+      return (f[3] >= thrP) !== isAtk(f[2]);
+    }).sort((a, b) => Math.abs(b[3] - thrP) - Math.abs(a[3] - thrP));
+    const shown = wrong.slice(0, 300);
+    $("errnote").textContent = `${fmt(wrong.length)} flows labelled wrongly at threshold ${(st.thr / 100).toFixed(2)}` +
+      (wrong.length > shown.length ? `; showing the ${shown.length} most confident mistakes.` : ", most confident mistakes first.") +
+      " Click a column to sort.";
+    const errRows = shown.map(f => [new Date(T0 + f[0] * 1000).toISOString().slice(11, 21), String(f[1]), L[f[2]],
+      isAtk(f[2]) ? "missed attack" : "false alarm", (f[3] / 10000).toFixed(4), String(f[4]), f[5] === 6 ? "TCP" : f[5] === 17 ? "UDP" : String(f[5]),
+      f[6].toFixed(1), f[7], f[8], f[9],
+      // sort keys
+      f[0], f[1], f[2], isAtk(f[2]) ? 1 : 0, f[3], f[4], f[5], f[6], f[7], f[8], f[9]]);
+    table($("errs"), ["processed_at", "Batch", "True class", "Error", "P(attack)", "dst_port", "Proto", "Duration (ms)", "Fwd pkts", "Bwd pkts", "Bytes"], errRows);
+  }
+
+  // drag-zoom on the throughput chart sets the time range for everything
+  function hookZoom() {
+    $("tp").on("plotly_relayout", ev => {
+      if (programmatic) return;
+      if (ev["xaxis.autorange"]) { setRange(0, NB - 1, "all"); return; }
+      const a = ev["xaxis.range[0]"], b = ev["xaxis.range[1]"];
+      if (a === undefined || b === undefined) return;
+      const toB = v => Math.floor((new Date(String(v).replace(" ", "T") + "Z").getTime() - T0) / 1000 / BS);
+      setRange(toB(a), toB(b), "");
+    });
+  }
+
+  const s = new Date(M.first), e = new Date(M.last);
+  $("runinfo").textContent = `Recorded run · ${s.toISOString().slice(0, 10)} ${s.toISOString().slice(11, 19)}–${e.toISOString().slice(11, 19)} UTC · ` +
+    `${fmt(M.flows)} flows in ${fmt(M.batches)} micro-batches · replayed at ${M.send_rate} flows/s · Kafka → Spark MLlib random forest → MongoDB`;
+  $("built").textContent = `Page built ${M.built} by dashboard/build_static.py from the run's predictions.`;
+  render();
+  hookZoom();
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+})();
+</script>
+</body>
+</html>
