@@ -98,12 +98,15 @@ def dashboard():
     k[0].metric("Flows scored", f"{s['n']:,}", f"{s['n'] / secs:,.0f} flows/s", delta_color="off")
     k[1].metric("Attacks in traffic", f"{attacks:,}", f"{attacks / s['n']:.1%} of flows", delta_color="off")
     k[2].metric("Flagged as attack", f"{c['tp'] + c['fp']:,}", f"threshold {threshold:.2f}", delta_color="off")
-    k[3].metric("Precision", f"{s['precision']:.2%}" if not np.isnan(s["precision"]) else "—")
+    has_benign = c["fp"] + c["tn"] > 0          # with attack classes only, a false alarm is impossible
+    k[3].metric("Precision", f"{s['precision']:.2%}" if has_benign and not np.isnan(s["precision"]) else "—",
+                None if has_benign else "n/a: no benign flows selected", delta_color="off")
     k[4].metric("Recall", f"{s['recall']:.2%}" if not np.isnan(s["recall"]) else "—")
     k = st.columns(5)
     k[0].metric("F1 (attack)", f"{s['f1']:.4f}" if not np.isnan(s["f1"]) else "—",
                 f"accuracy {s['accuracy']:.3%}", delta_color="off")
-    k[1].metric("False alarms", f"{c['fp']:,}", f"FPR {s['fpr']:.3%}" if not np.isnan(s["fpr"]) else None,
+    k[1].metric("False alarms", f"{c['fp']:,}" if has_benign else "—",
+                f"FPR {s['fpr']:.3%}" if has_benign else "n/a: no benign flows selected",
                 delta_color="off")
     k[2].metric("Missed attacks", f"{c['fn']:,}", f"{c['fn'] / attacks:.2%} of attacks" if attacks else None,
                 delta_color="off")

@@ -311,10 +311,10 @@ const DATA = /*__DATA__*/null;
       kpi("Flows scored", fmt(S.n), `${(S.n / secs).toFixed(0)} flows/s over ${Math.round(secs / 60)} min`),
       kpi("Attacks in traffic", fmt(atkN), S.n ? pct(atkN / S.n, 1) + " of flows (true label)" : ""),
       kpi("Flagged as attack", fmt(flagN), `threshold ${(st.thr / 100).toFixed(2)}`),
-      kpi("Precision", pct(S.prec), "flagged flows that were attacks"),
+      kpi("Precision", A.c.fp + A.c.tn ? pct(S.prec) : "—", A.c.fp + A.c.tn ? "flagged flows that were attacks" : "n/a: no benign flows in this filter"),
       kpi("Recall", pct(S.rec), "attacks that were caught"),
       kpi("F1 (attack)", S.f1 === null ? "—" : S.f1.toFixed(4), `accuracy ${pct(S.acc, 3)}`),
-      kpi("False alarms", fmt(A.c.fp), `FPR ${pct(S.fpr, 3)} of benign`),
+      kpi("False alarms", A.c.fp + A.c.tn ? fmt(A.c.fp) : "—", A.c.fp + A.c.tn ? `FPR ${pct(S.fpr, 3)} of benign` : "n/a: no benign flows in this filter"),
       kpi("Missed attacks", fmt(A.c.fn), atkN ? pct(A.c.fn / atkN, 2) + " of attacks" : ""),
       kpi("Latency p50 / p95 (s)", p50 === null ? "—" : `${p50.toFixed(1)} / ${p95.toFixed(1)}`, "send → stored")
     );
