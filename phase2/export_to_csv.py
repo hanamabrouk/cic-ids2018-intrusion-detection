@@ -1,9 +1,11 @@
 r"""
-Exports the MongoDB results to CSV files that Power BI can read.
+Exports the MongoDB results to CSV files.
 
-Power BI Desktop's MongoDB connector only works with MongoDB Atlas (cloud),
-so for the local container we copy the two collections to CSV every few
-seconds. In Power BI: Get Data -> Text/CSV, then click Refresh to update.
+The live dashboard (dashboard/app.py) reads MongoDB directly and does not need
+this. Use the CSVs to keep a finished run without Docker, to open it in the
+dashboard's "CSV folder" mode, or to rebuild the static page:
+  python export_to_csv.py --once
+  python ../dashboard/build_static.py        # -> dashboard/index.html
 
   ids.predictions   -> <out>/predictions.csv     (one row per flow)
   ids.batch_metrics -> <out>/batch_metrics.csv   (one row per micro-batch)
@@ -15,8 +17,7 @@ Usage:
   python export_to_csv.py --once          # one export, then exit
   python export_to_csv.py --every 10 --out /some/other/folder
 
-Output goes to cic-ids2018/dashboard/ by default. In Power BI open it as
-  \\wsl.localhost\Ubuntu\home\hanamabrouk\projects\cic-ids2018\dashboard\predictions.csv
+Output goes to cic-ids2018/dashboard/ by default.
 """
 import argparse
 import csv
@@ -47,7 +48,7 @@ def fmt(v):
 
 
 def write_csv(path, cols, docs):
-    """Write to a temp file, then swap it in, so Power BI never reads a half-written file."""
+    """Write to a temp file, then swap it in, so a reader never sees a half-written file."""
     tmp = path + ".tmp"
     n = 0
     with open(tmp, "w", newline="", encoding="utf-8") as f:
@@ -62,14 +63,14 @@ def write_csv(path, cols, docs):
         try:
             os.replace(tmp, path)
             return n
-        except PermissionError:          # Power BI is reading the file right now: retry
+        except PermissionError:          # another program is reading the file right now: retry
             time.sleep(0.5)
     print(f"  could not replace {path} (file in use); will retry next round")
     return n
 
 
 def main():
-    p = argparse.ArgumentParser(description="Export MongoDB results to CSV for Power BI.")
+    p = argparse.ArgumentParser(description="Export MongoDB results to CSV.")
     p.add_argument("--mongo-uri", default="mongodb://localhost:27018")
     p.add_argument("--db", default="ids")
     p.add_argument("--out", default=os.path.join(PROJECT_DIR, "dashboard"),
